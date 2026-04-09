@@ -1,0 +1,19 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_HR_ROSTER alias Roster
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _RosterItems { create; }
+}
+
+define behavior for ZC_HR_ROSTER_ITM alias RosterItem
+{
+  use update;
+  use delete;
+
+  use association _RosterHeader;
+}

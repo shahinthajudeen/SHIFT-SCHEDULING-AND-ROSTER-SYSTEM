@@ -1,0 +1,44 @@
+unmanaged implementation in class zbp_i_hr_roster unique;
+strict ( 2 );
+
+define behavior for ZI_HR_ROSTER alias Roster
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) RosterId;
+  association _RosterItems { create; }
+
+  mapping for zhr_roster
+  {
+    RosterId = roster_id;
+    Department = department;
+    StartDate = start_date;
+    EndDate = end_date;
+    CreatedBy = created_by;
+  }
+}
+
+define behavior for ZI_HR_ROSTER_ITM alias RosterItem
+lock dependent by _RosterHeader
+authorization dependent by _RosterHeader
+{
+  update;
+  delete;
+
+  field ( readonly ) RosterId;
+  field ( readonly : update ) EmpId, ShiftDate;
+  association _RosterHeader;
+
+  mapping for zhr_roster_itm
+  {
+    RosterId = roster_id;
+    EmpId = emp_id;
+    ShiftDate = shift_date;
+    ShiftType = shift_type;
+    Status = status;
+  }
+}

@@ -1,0 +1,49 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Roster', 
+                typeNamePlural: 'Rosters', 
+                title: { type: #STANDARD, value: 'RosterId' } }
+}
+annotate view ZC_HR_ROSTER with
+{
+  @UI.facet: [
+    { id:       'RosterInfo', 
+      purpose:  #STANDARD, 
+      type:     #IDENTIFICATION_REFERENCE, 
+      label:    'Roster Details', 
+      position: 10 },
+      
+    { id:       'RosterItems', 
+      purpose:  #STANDARD, 
+      type:     #LINEITEM_REFERENCE, 
+      label:    'Employee Shifts', 
+      position: 20, 
+      targetElement: '_RosterItems' }
+  ]
+
+  @UI: { lineItem:       [ { position: 10 } ],
+         identification: [ { position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  @EndUserText.label: 'Roster ID'
+  RosterId;
+
+  @UI: { lineItem:       [ { position: 20 } ],
+         identification: [ { position: 20 } ],
+         selectionField: [ { position: 20 } ] }
+  @EndUserText.label: 'Department'
+  Department;
+
+  @UI: { lineItem:       [ { position: 30 } ],
+         identification: [ { position: 30 } ] }
+  @EndUserText.label: 'Start Date'
+  StartDate;
+
+  @UI: { lineItem:       [ { position: 40 } ],
+         identification: [ { position: 40 } ] }
+  @EndUserText.label: 'End Date'
+  EndDate;
+
+  @UI: { identification: [ { position: 50 } ] }
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+}

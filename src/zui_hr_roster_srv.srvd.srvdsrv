@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Def for HR Roster'
+define service ZUI_HR_ROSTER_SRV {
+  expose ZC_HR_ROSTER     as RosterHeader;
+  expose ZC_HR_ROSTER_ITM as RosterItem;
+}

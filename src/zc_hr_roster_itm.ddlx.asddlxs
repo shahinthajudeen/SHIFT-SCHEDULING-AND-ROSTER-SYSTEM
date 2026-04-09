@@ -1,0 +1,36 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Shift Assignment', 
+                typeNamePlural: 'Shift Assignments', 
+                title: { type: #STANDARD, value: 'EmpId' } }
+}
+annotate view ZC_HR_ROSTER_ITM with
+{
+  @UI.facet: [
+    { id:       'ItemInfo', 
+      purpose:  #STANDARD, 
+      type:     #IDENTIFICATION_REFERENCE, 
+      label:    'Shift Details', 
+      position: 10 }
+  ]
+
+  @UI: { lineItem:       [ { position: 10 } ],
+         identification: [ { position: 10 } ] }
+  @EndUserText.label: 'Employee ID'
+  EmpId;
+
+  @UI: { lineItem:       [ { position: 20 } ],
+         identification: [ { position: 20 } ] }
+  @EndUserText.label: 'Shift Date'
+  ShiftDate;
+
+  @UI: { lineItem:       [ { position: 30 } ],
+         identification: [ { position: 30 } ] }
+  @EndUserText.label: 'Shift Type'
+  ShiftType;
+
+  @UI: { lineItem:       [ { position: 40 } ],
+         identification: [ { position: 40 } ] }
+  @EndUserText.label: 'Status'
+  Status;
+}
